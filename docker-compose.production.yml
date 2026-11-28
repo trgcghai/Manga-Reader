@@ -1,8 +1,6 @@
 services:
   backend:
-    build:
-      context: ./backend
-      target: runtime
+    image: ghcr.io/trgcghai/manga-reader-backend:latest
     env_file:
       - .env.production
     environment:
@@ -13,11 +11,7 @@ services:
     restart: unless-stopped
 
   frontend:
-    build:
-      context: ./frontend
-      target: runtime
-      args:
-        VITE_API_URL: ${VITE_API_URL}
+    image: ghcr.io/trgcghai/manga-reader-frontend:latest
     environment:
       NODE_ENV: production
     ports:
