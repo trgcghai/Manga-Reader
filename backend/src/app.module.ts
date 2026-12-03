@@ -3,7 +3,6 @@ import { HealthController } from './health.controller';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { RenameFolderPathToUrl } from './common/migrations/RenameFolderPathToUrl';
-import { MongooseModule } from '@nestjs/mongoose';
 import { CacheModule } from '@nestjs/cache-manager';
 import KeyvRedis from '@keyv/redis';
 import { FileModule } from 'src/modules/file/file.module';
@@ -42,13 +41,6 @@ import { TrackingModule } from './modules/tracking/tracking.module';
         migrationsRun: true,
         migrations: [RenameFolderPathToUrl],
         synchronize: true,
-      }),
-      inject: [ConfigService],
-    }),
-    MongooseModule.forRootAsync({
-      imports: [ConfigModule],
-      useFactory: (configService: ConfigService) => ({
-        uri: configService.get<string>('MONGODB_URI')!,
       }),
       inject: [ConfigService],
     }),
