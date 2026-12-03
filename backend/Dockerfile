@@ -1,5 +1,5 @@
 # ---- Development ----
-FROM node:22-alpine AS development
+FROM node:24-alpine AS development
 
 WORKDIR /app
 
@@ -12,7 +12,7 @@ EXPOSE 3001
 CMD ["npm", "run", "start:dev"]
 
 # ---- Production Builder ----
-FROM node:22-alpine AS builder
+FROM node:24-alpine AS builder
 
 WORKDIR /app
 
@@ -23,14 +23,13 @@ COPY . .
 RUN npm run build
 
 # ---- Production Runtime ----
-FROM node:22-alpine AS runtime
+FROM node:24-alpine AS runtime
 
 WORKDIR /app
 ENV NODE_ENV=production
 
 COPY package*.json ./
-RUN npm ci --omit=dev \
-    && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
+RUN npm ci
 
 COPY --from=builder /app/dist ./dist
 
