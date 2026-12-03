@@ -5,10 +5,8 @@ import {
   Inject,
   ServiceUnavailableException,
 } from '@nestjs/common';
-import { InjectConnection } from '@nestjs/mongoose';
 import { SkipThrottle } from '@nestjs/throttler';
 import { type Cache } from 'cache-manager';
-import { Connection, ConnectionStates } from 'mongoose';
 import { DataSource } from 'typeorm';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { FileService } from './modules/file/file.service';
@@ -18,7 +16,6 @@ import { FileService } from './modules/file/file.service';
 export class HealthController {
   constructor(
     private readonly dataSource: DataSource,
-    @InjectConnection() private readonly mongoConnection: Connection,
     @Inject(CACHE_MANAGER) private readonly cacheManager: Cache,
     private readonly fileService: FileService,
   ) {}
@@ -31,10 +28,6 @@ export class HealthController {
   async getHealth() {
     if (!this.dataSource.isInitialized) {
       throw new ServiceUnavailableException('PostgreSQL not initialized');
-    }
-
-    if (this.mongoConnection.readyState !== ConnectionStates.connected) {
-      throw new ServiceUnavailableException('MongoDB not connected');
     }
 
     try {
@@ -54,7 +47,6 @@ export class HealthController {
     return {
       status: 'ok',
       postgres: 'connected',
-      mongodb: 'connected',
       redis: 'connected',
       storage: 'connected',
     };

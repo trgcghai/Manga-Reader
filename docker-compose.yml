@@ -13,7 +13,6 @@ services:
       WATCHPACK_POLLING: "true"
       WATCHPACK_POLLING_INTERVAL: 1000
       REDIS_URL: redis://host.docker.internal:6379
-      MONGODB_URI: mongodb://manga:manga@host.docker.internal:27017/manga_reader?authSource=admin
       DB_HOST: host.docker.internal
       DB_PORT: 5432
       DB_USERNAME: postgres

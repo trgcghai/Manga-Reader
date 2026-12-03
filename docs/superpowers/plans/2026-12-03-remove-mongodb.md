@@ -87,13 +87,22 @@ Pop-Location
 
 Expected: both dependencies are removed from `backend/package.json` and the lockfile is regenerated.
 
+Regenerate the lockfile with the Node 24 image's npm version to keep optional peer
+entries compatible with Docker builds:
+
+```powershell
+Push-Location backend
+npx --yes npm@11.21.3 install --package-lock-only
+Pop-Location
+```
+
 - [ ] **Step 2: Remove MongoDB URI from active configuration**
 
 Delete the `MONGODB_URI` entry from `docker-compose.yml`, `.env.example`, and `backend/.env.example`. Do not edit the ignored `backend/.env`.
 
 - [ ] **Step 3: Update current README requirements**
 
-In `README.md`, remove the MongoDB “optional, for future use” service entry and remove MongoDB from the list of separately operated production dependencies. Keep PostgreSQL, Redis, and S3-compatible storage documentation intact.
+In `README.md`, remove the MongoDB “optional, for future use” service entry and remove MongoDB from the list of separately operated production dependencies. Point the production setup instructions at the active `.env.example` and `.env` files, because the production Compose configuration uses `.env`. Keep PostgreSQL, Redis, and S3-compatible storage documentation intact.
 
 - [ ] **Step 4: Verify dependency installation**
 

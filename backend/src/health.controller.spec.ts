@@ -1,13 +1,11 @@
 import { ServiceUnavailableException } from '@nestjs/common';
 import { Cache } from 'cache-manager';
-import { Connection } from 'mongoose';
 import { DataSource } from 'typeorm';
 import { FileService } from './modules/file/file.service';
 import { HealthController } from './health.controller';
 
 function createController(options?: {
   postgresInitialized?: boolean;
-  mongoReadyState?: number;
   storageCheck?: jest.Mock;
 }) {
   const cacheManagerMock = {
@@ -20,8 +18,9 @@ function createController(options?: {
     checkStorageAccess: storageCheck,
   } as unknown as FileService;
   const controller = new HealthController(
-    { isInitialized: options?.postgresInitialized ?? true } as unknown as DataSource,
-    { readyState: options?.mongoReadyState ?? 1 } as unknown as Connection,
+    {
+      isInitialized: options?.postgresInitialized ?? true,
+    } as unknown as DataSource,
     cacheManagerMock,
     fileServiceMock,
   );
@@ -29,13 +28,12 @@ function createController(options?: {
 }
 
 describe('HealthController', () => {
-  it('returns ok when all dependencies are available', async () => {
+  it('returns ok without MongoDB', async () => {
     const { controller, storageCheck } = createController();
 
     await expect(controller.getHealth()).resolves.toEqual({
       status: 'ok',
       postgres: 'connected',
-      mongodb: 'connected',
       redis: 'connected',
       storage: 'connected',
     });
@@ -44,14 +42,6 @@ describe('HealthController', () => {
 
   it('throws ServiceUnavailableException when PostgreSQL is not initialized', async () => {
     const { controller } = createController({ postgresInitialized: false });
-
-    await expect(controller.getHealth()).rejects.toBeInstanceOf(
-      ServiceUnavailableException,
-    );
-  });
-
-  it('throws ServiceUnavailableException when MongoDB is not connected', async () => {
-    const { controller } = createController({ mongoReadyState: 0 });
 
     await expect(controller.getHealth()).rejects.toBeInstanceOf(
       ServiceUnavailableException,
