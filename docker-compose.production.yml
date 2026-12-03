@@ -12,6 +12,8 @@ services:
 
   frontend:
     image: ghcr.io/trgcghai/manga-reader-frontend:latest
+    env_file:
+      - .env
     environment:
       NODE_ENV: production
     ports:

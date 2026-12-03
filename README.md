@@ -22,12 +22,12 @@ This application requires docker and docker compose to run with. If you tend to 
 docker compose up --build -d
 ```
 
-This starts all services with hot-reload enabled. Changes to `backend/` or `frontend/` are picked up automatically via bind mounts.
+This starts the backend and frontend with hot-reload enabled. Both containers load environment variables from the root `.env` file; configure its database, Redis, storage, and `VITE_API_URL` values for local development. Compose sets `NODE_ENV=development`. Changes to `backend/` or `frontend/` are picked up automatically via bind mounts.
 
 | Service  | URL                  |
 |----------|----------------------|
-| Frontend | http://localhost:3000 |
-| Backend  | http://localhost:3001 |
+| Frontend | http://localhost:4000 |
+| Backend  | http://localhost:4001 |
 | MinIO    | http://localhost:9001 |
 
 ### Production Docker Compose

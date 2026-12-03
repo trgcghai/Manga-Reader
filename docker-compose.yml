@@ -5,25 +5,8 @@ services:
       target: development
     ports:
       - "4001:3001"
-    environment:
-      NODE_ENV: development
-      PORT: 3001
-      CHOKIDAR_USEPOLLING: "true"
-      CHOKIDAR_INTERVAL: 500
-      WATCHPACK_POLLING: "true"
-      WATCHPACK_POLLING_INTERVAL: 1000
-      REDIS_URL: redis://host.docker.internal:6379
-      DB_HOST: host.docker.internal
-      DB_PORT: 5432
-      DB_USERNAME: postgres
-      DB_PASSWORD: postgres
-      DB_NAME: manga_reader
-      STORAGE_ENDPOINT: http://host.docker.internal:9000
-      STORAGE_PUBLIC_URL: http://host.docker.internal:4005
-      STORAGE_REGION: us-east-1
-      STORAGE_ACCESS_KEY: minioadmin
-      STORAGE_SECRET_KEY: minioadmin
-      STORAGE_BUCKET: manga-pages
+    env_file:
+      - .env
     command: npm run start:dev
     init: true
 
@@ -33,12 +16,7 @@ services:
       target: development
     ports:
       - "4000:3000"
-    environment:
-      NODE_ENV: development
-      CHOKIDAR_USEPOLLING: "true"
-      CHOKIDAR_INTERVAL: 500
-      WATCHPACK_POLLING: "true"
-      WATCHPACK_POLLING_INTERVAL: 1000
-      VITE_API_URL: http://localhost:4001
+    env_file:
+      - .env
     command: npm run dev -- --host 0.0.0.0
     init: true
