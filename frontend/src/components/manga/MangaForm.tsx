@@ -201,8 +201,6 @@ export function MangaForm({
                 )}
               </form.Field>
 
-              <div className="border-t" />
-
               <form.Field name="alternativeTitles">
                 {(field) => {
                   const titles = field.state.value
@@ -256,8 +254,6 @@ export function MangaForm({
                   )
                 }}
               </form.Field>
-
-              <div className="border-t" />
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <form.Field name="authors">
