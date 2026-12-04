@@ -21,8 +21,8 @@ export interface MangaResponse {
   coverPath: string
   status: string
   readingFlag: ReadingFlag | null
-  authors: { id: number; name: string; createdAt: string; updatedAt: string }[]
-  genres: { id: number; name: string; createdAt: string; updatedAt: string }[]
+  authors?: { id: number; name: string; createdAt: string; updatedAt: string }[] | null
+  genres?: { id: number; name: string; createdAt: string; updatedAt: string }[] | null
   createdAt: string
   updatedAt: string
 }

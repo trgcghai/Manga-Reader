@@ -103,6 +103,9 @@ function MangaDetailPage() {
     )
   }
 
+  const authors = manga.authors ?? []
+  const genres = manga.genres ?? []
+
   return (
     <div>
       <Button
@@ -146,15 +149,19 @@ function MangaDetailPage() {
                 </Badge>
               </div>
               <div className="flex items-center gap-3">
-                {manga.genres.map((g) => (
-                  <Badge
-                    key={g.id}
-                    variant="secondary"
-                    className="text-secondary-foreground"
-                  >
-                    {g.name}
-                  </Badge>
-                ))}
+                {genres.length > 0 ? (
+                  genres.map((genre) => (
+                    <Badge
+                      key={genre.id}
+                      variant="secondary"
+                      className="text-secondary-foreground"
+                    >
+                      {genre.name}
+                    </Badge>
+                  ))
+                ) : (
+                  <span>Not specified</span>
+                )}
               </div>
             </div>
             <Button
@@ -184,7 +191,9 @@ function MangaDetailPage() {
                 Authors
               </p>
               <div className="flex flex-wrap gap-1.5 text-secondary-foreground text-sm">
-                {manga.authors.map((a) => a.name).join(', ')}
+                {authors.length > 0
+                  ? authors.map((author) => author.name).join(', ')
+                  : 'Not specified'}
               </div>
             </div>
           </div>
@@ -342,7 +351,7 @@ function ChapterRow({
                         <React.Fragment key={tr.id}>
                           <TableRow className="text-muted-foreground">
                             <TableCell className="pl-10 w-1/10">
-                              {tr.language.name}
+                              {tr.language}
                             </TableCell>
                             <TableCell className="w-1/5 truncate">
                               {tr.translator.name}
@@ -404,7 +413,7 @@ function ChapterRow({
                               setDeleteDialogId(o ? tr.id : null)
                             }
                             title="Delete Translation"
-                            entityName={`${tr.language.name} by ${tr.translator.name}`}
+                            entityName={`${tr.language} by ${tr.translator.name}`}
                             onConfirm={() => {
                               deleteMutation.mutate(
                                 { translationId: tr.id },

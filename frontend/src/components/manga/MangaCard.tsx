@@ -10,6 +10,7 @@ interface MangaCardProps {
 
 export function MangaCard({ manga }: MangaCardProps) {
   const statusVariant = getStatusVariant(manga.status)
+  const genres = manga.genres ?? []
 
   return (
     <Card className="group overflow-hidden gap-0 py-0 transition-all duration-300 shadow-xs hover:shadow-sm hover:-translate-y-0.5">
@@ -41,8 +42,13 @@ export function MangaCard({ manga }: MangaCardProps) {
         </Badge>
 
         <div className="absolute left-3 bottom-3 flex flex-wrap gap-1">
-          {manga.genres.length &&
-            manga.genres.slice(0, 3).map((g) => <Badge>{g.name}</Badge>)}
+          {genres.length > 0 ? (
+            genres
+              .slice(0, 3)
+              .map((genre) => <Badge key={genre.id}>{genre.name}</Badge>)
+          ) : (
+            <Badge variant="secondary">Not specified</Badge>
+          )}
         </div>
       </div>
 

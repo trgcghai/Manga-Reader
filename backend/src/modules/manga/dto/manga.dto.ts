@@ -135,14 +135,12 @@ export class CreateMangaDto {
   @ApiPropertyOptional({ example: ['Eiichiro Oda'] })
   @IsOptional()
   @IsArray()
-  @ArrayMinSize(1)
   @IsString({ each: true })
   authors?: string[];
 
   @ApiPropertyOptional({ example: ['Action', 'Adventure'] })
   @IsOptional()
   @IsArray()
-  @ArrayMinSize(1)
   @IsString({ each: true })
   genres?: string[];
 }

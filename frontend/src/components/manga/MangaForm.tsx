@@ -33,8 +33,8 @@ export const mangaSchema = z.object({
   alternativeTitles: z.array(z.string()),
   coverPath: z.string(),
   coverFile: z.instanceof(File).nullable().optional(),
-  authors: z.array(z.string()).min(1, 'At least one author required'),
-  genres: z.array(z.string()).min(1, 'At least one genre required'),
+  authors: z.array(z.string()),
+  genres: z.array(z.string()),
 })
 
 type FormValues = z.infer<typeof mangaSchema>
@@ -267,7 +267,7 @@ export function MangaForm({
                       <UiField
                         data-invalid={field.state.meta.errors.length > 0}
                       >
-                        <FieldLabel required>Authors</FieldLabel>
+                        <FieldLabel>Authors</FieldLabel>
                         <div className="flex gap-2">
                           <Input
                             value={authorInput}
@@ -331,7 +331,7 @@ export function MangaForm({
                       <UiField
                         data-invalid={field.state.meta.errors.length > 0}
                       >
-                        <FieldLabel required>Genres</FieldLabel>
+                        <FieldLabel>Genres</FieldLabel>
                         <div className="flex gap-2">
                           <Input
                             value={genreInput}

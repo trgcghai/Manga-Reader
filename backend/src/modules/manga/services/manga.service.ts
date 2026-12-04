@@ -16,8 +16,6 @@ import {
 } from 'src/modules/manga/dto/manga.dto';
 import { AuthorService } from 'src/modules/author/author.service';
 import { GenreService } from 'src/modules/genre/genre.service';
-import { Author } from 'src/modules/author/entities/author.entity';
-import { Genre } from 'src/modules/genre/entities/genre.entity';
 import { FileService } from 'src/modules/file/file.service';
 import { extractKeyFromUrl } from 'src/common/utils/file-mime.util';
 import { Logger } from '@nestjs/common';
@@ -131,23 +129,14 @@ export class MangaService {
 
   create = async (dto: CreateMangaDto): Promise<Manga> => {
     try {
-      let authors: Author[] = [];
-      if (dto.authors && dto.authors.length !== 0) {
-        authors = await Promise.all(
-          dto.authors.map(async (name) => {
-            return await this.authorService.findOrCreate(name);
-          }),
-        );
-      }
-
-      let genres: Genre[] = [];
-      if (dto.genres && dto.genres.length !== 0) {
-        genres = await Promise.all(
-          dto.genres.map(async (name) => {
-            return await this.genreService.findOrCreate(name);
-          }),
-        );
-      }
+      const authors = await Promise.all(
+        (dto.authors ?? []).map((name) =>
+          this.authorService.findOrCreate(name),
+        ),
+      );
+      const genres = await Promise.all(
+        (dto.genres ?? []).map((name) => this.genreService.findOrCreate(name)),
+      );
 
       const manga = await this.mangaRepository.create({
         title: dto.title,
