@@ -40,15 +40,9 @@ const data = {
       ],
     },
     {
-      title: 'Translator',
-      url: '#',
+      title: 'Translators',
+      url: '/admin/translators',
       icon: BookUser,
-      items: [
-        {
-          title: 'Translator List',
-          url: '/admin/translators',
-        },
-      ],
     },
   ],
   navSub: [
