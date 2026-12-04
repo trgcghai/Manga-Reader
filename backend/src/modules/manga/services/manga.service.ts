@@ -119,11 +119,7 @@ export class MangaService {
                 url: tr.url,
                 note: tr.note ?? undefined,
                 createdAt: tr.createdAt.toISOString(),
-                language: {
-                  id: tr.language.id,
-                  code: tr.language.code,
-                  name: tr.language.name,
-                },
+                language: tr.language,
                 translator: {
                   id: tr.translator.id,
                   name: tr.translator.name,

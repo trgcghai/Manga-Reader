@@ -52,7 +52,7 @@ export interface TranslationDetail {
   url: string
   note?: string
   createdAt: string
-  language: { id: number; code: string; name: string }
+  language: string
   translator: { id: number; name: string }
 }
 
@@ -78,7 +78,7 @@ export interface ImportResult {
 export interface CreateChapterPayload {
   number: number
   title?: string
-  languageId: number
+  language: string
   translatorId: number
   url: string
 }
@@ -88,7 +88,7 @@ export interface TranslationDetailResponse {
   url: string
   note?: string
   createdAt: string
-  language: { id: number; code: string; name: string }
+  language: string
   translator: { id: number; name: string }
   chapter: {
     id: number
@@ -197,7 +197,7 @@ export async function createChapter(
 }
 
 export interface UpdateTranslationPayload {
-  languageId?: number
+  language?: string
   translatorId?: number
   url?: string
 }

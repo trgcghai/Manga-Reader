@@ -47,7 +47,7 @@ describe('MangaRepository', () => {
               {
                 id: 1,
                 url: '/path',
-                language: { id: 1, code: 'en', name: 'English' },
+                language: 'English',
                 translator: { id: 1, name: 'T1' },
               },
             ],

@@ -208,7 +208,7 @@ describe('MangaService', () => {
                 url: '/path',
                 note: null,
                 createdAt: new Date('2024-01-01'),
-                language: { id: 1, code: 'en', name: 'English' },
+                language: 'English',
                 translator: { id: 1, name: 'T1' },
               },
             ],
@@ -231,6 +231,10 @@ describe('MangaService', () => {
       expect((result as any).chapters[0].translations).toHaveLength(1);
       // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
       expect((result as any).chapters[0].releaseDate).toBe('2024-01-01');
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+      expect((result as any).chapters[0].translations[0].language).toBe(
+        'English',
+      );
     });
 
     it('should return MangaResponse without chapters when no include param', async () => {

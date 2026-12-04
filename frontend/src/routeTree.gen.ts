@@ -16,7 +16,6 @@ import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AdminTranslatorsRouteImport } from './routes/admin/translators'
 import { Route as AdminTrackingRouteImport } from './routes/admin/tracking'
-import { Route as AdminLanguagesRouteImport } from './routes/admin/languages'
 import { Route as AdminGenresRouteImport } from './routes/admin/genres'
 import { Route as AdminAuthorsRouteImport } from './routes/admin/authors'
 import { Route as AppFlaggedRouteImport } from './routes/_app/flagged'
@@ -59,11 +58,6 @@ const AdminTranslatorsRoute = AdminTranslatorsRouteImport.update({
 const AdminTrackingRoute = AdminTrackingRouteImport.update({
   id: '/tracking',
   path: '/tracking',
-  getParentRoute: () => AdminRoute,
-} as any)
-const AdminLanguagesRoute = AdminLanguagesRouteImport.update({
-  id: '/languages',
-  path: '/languages',
   getParentRoute: () => AdminRoute,
 } as any)
 const AdminGenresRoute = AdminGenresRouteImport.update({
@@ -124,7 +118,6 @@ export interface FileRoutesByFullPath {
   '/flagged': typeof AppFlaggedRoute
   '/admin/authors': typeof AdminAuthorsRoute
   '/admin/genres': typeof AdminGenresRoute
-  '/admin/languages': typeof AdminLanguagesRoute
   '/admin/tracking': typeof AdminTrackingRoute
   '/admin/translators': typeof AdminTranslatorsRoute
   '/admin/': typeof AdminIndexRoute
@@ -141,7 +134,6 @@ export interface FileRoutesByTo {
   '/flagged': typeof AppFlaggedRoute
   '/admin/authors': typeof AdminAuthorsRoute
   '/admin/genres': typeof AdminGenresRoute
-  '/admin/languages': typeof AdminLanguagesRoute
   '/admin/tracking': typeof AdminTrackingRoute
   '/admin/translators': typeof AdminTranslatorsRoute
   '/admin': typeof AdminIndexRoute
@@ -160,7 +152,6 @@ export interface FileRoutesById {
   '/_app/flagged': typeof AppFlaggedRoute
   '/admin/authors': typeof AdminAuthorsRoute
   '/admin/genres': typeof AdminGenresRoute
-  '/admin/languages': typeof AdminLanguagesRoute
   '/admin/tracking': typeof AdminTrackingRoute
   '/admin/translators': typeof AdminTranslatorsRoute
   '/_app/': typeof AppIndexRoute
@@ -181,7 +172,6 @@ export interface FileRouteTypes {
     | '/flagged'
     | '/admin/authors'
     | '/admin/genres'
-    | '/admin/languages'
     | '/admin/tracking'
     | '/admin/translators'
     | '/admin/'
@@ -198,7 +188,6 @@ export interface FileRouteTypes {
     | '/flagged'
     | '/admin/authors'
     | '/admin/genres'
-    | '/admin/languages'
     | '/admin/tracking'
     | '/admin/translators'
     | '/admin'
@@ -216,7 +205,6 @@ export interface FileRouteTypes {
     | '/_app/flagged'
     | '/admin/authors'
     | '/admin/genres'
-    | '/admin/languages'
     | '/admin/tracking'
     | '/admin/translators'
     | '/_app/'
@@ -285,13 +273,6 @@ declare module '@tanstack/react-router' {
       path: '/tracking'
       fullPath: '/admin/tracking'
       preLoaderRoute: typeof AdminTrackingRouteImport
-      parentRoute: typeof AdminRoute
-    }
-    '/admin/languages': {
-      id: '/admin/languages'
-      path: '/languages'
-      fullPath: '/admin/languages'
-      preLoaderRoute: typeof AdminLanguagesRouteImport
       parentRoute: typeof AdminRoute
     }
     '/admin/genres': {
@@ -409,7 +390,6 @@ const AdminMangasIdRouteWithChildren = AdminMangasIdRoute._addFileChildren(
 interface AdminRouteChildren {
   AdminAuthorsRoute: typeof AdminAuthorsRoute
   AdminGenresRoute: typeof AdminGenresRoute
-  AdminLanguagesRoute: typeof AdminLanguagesRoute
   AdminTrackingRoute: typeof AdminTrackingRoute
   AdminTranslatorsRoute: typeof AdminTranslatorsRoute
   AdminIndexRoute: typeof AdminIndexRoute
@@ -421,7 +401,6 @@ interface AdminRouteChildren {
 const AdminRouteChildren: AdminRouteChildren = {
   AdminAuthorsRoute: AdminAuthorsRoute,
   AdminGenresRoute: AdminGenresRoute,
-  AdminLanguagesRoute: AdminLanguagesRoute,
   AdminTrackingRoute: AdminTrackingRoute,
   AdminTranslatorsRoute: AdminTranslatorsRoute,
   AdminIndexRoute: AdminIndexRoute,

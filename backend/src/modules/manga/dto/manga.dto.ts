@@ -73,8 +73,8 @@ export class ChapterTranslationResponse {
   @ApiProperty()
   createdAt: string;
 
-  @ApiProperty({ example: { id: 1, code: 'en', name: 'English' } })
-  language: { id: number; code: string; name: string };
+  @ApiProperty({ example: 'English' })
+  language: string;
 
   @ApiProperty({ example: { id: 1, name: 'Scan Group A' } })
   translator: { id: number; name: string };

@@ -52,7 +52,7 @@ export function ChapterList({ chapters }: ChapterListProps) {
                   className="flex items-center justify-between gap-2 py-1 px-2 rounded-lg cursor-pointer hover:bg-muted"
                 >
                   <p className="text-base text-muted-foreground">
-                    Chapter {chapter.number} | {tr.language.name}
+                    Chapter {chapter.number} | {tr.language}
                   </p>
                   <span className="text-xs text-muted-foreground">
                     {formatDistanceToNow(tr.createdAt)}
